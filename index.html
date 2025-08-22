@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Promesa de Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Poppins', 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #e8e8f0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #2d1b69 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb6c1 0%, #dda0dd 50%, #e6e6fa 100%);
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffb6c1 0%, #dda0dd 50%, #e6e6fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #b8b8c8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .date-counter {
+            background: linear-gradient(45deg, #ffb6c1 0%, #dda0dd 100%);
+            color: #1a1a2e;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 300px;
+            box-shadow: 0 5px 15px rgba(24, 22, 23, 0.3);
+        }
+        
+        .date-counter h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: 10px;
+        }
+        
+        /* Section Base Styles */
+        .section {
+            background: linear-gradient(135deg, #2d1b69 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            padding: clamp(20px, 5vw, 40px);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            color: #e8e8f0;
+        }
+        
+        .section h3 {
+            color: #ffb6c1;
+            font-size: clamp(1.5rem, 3vw, 1.8rem);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* Photo Section */
+        .photo-section {
+            text-align: center;
+        }
+        
+        .photo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .photo-placeholder {
+            width: clamp(200px, 40vw, 300px);
+            height: clamp(200px, 40vw, 300px);
+            background: linear-gradient(45deg, #3d2c7a, #4a3688);
+            border: 2px dashed #ffb6c1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #dda0dd;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 182, 193, 0.3);
+            border-color: #dda0dd;
+        }
+        
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Message Section */
+        .message-text {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            line-height: 1.8;
+            text-align: center;
+            color: #d0d0dd;
+            font-style: italic;
+            padding: 20px;
+            border-left: 4px solid #dda0dd;
+            background: rgba(255, 182, 193, 0.1);
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* Memory Items */
+        .memories-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .memory-item {
+            background: rgba(255, 182, 193, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #dda0dd;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+        
+        .memory-date {
+            color: #ffb6c1;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .memory-text {
+            margin-top: 10px;
+            color: #d0d0dd;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+        
+        .memory-media {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .memory-media video,
+        .memory-media img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 12px;
+            height: auto;
+        }
+        
+        /* Songs Section */
+        .songs-intro {
+            text-align: center;
+            font-style: italic;
+            color: #b8b8c8;
+            margin-bottom: 40px;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+        }
+        
+        .song-container {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .song-card {
+            background: linear-gradient(135deg, rgba(255,182,193,0.1) 0%, rgba(221,160,221,0.1) 100%);
+            border-radius: 15px;
+            padding: 30px 20px;
+            border: 1px solid rgba(255,182,193,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.2);
+            border-color: #dda0dd;
+        }
+        
+        /* Music Player */
+        .music-player-card {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            min-height: 120px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+            position: relative;
+            margin: 0 auto 20px auto;
+            font-family: 'Poppins', 'Roboto', sans-serif;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .music-player-card .music {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffb6c1 0%, #dda0dd 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(255,182,193,0.15);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .music-player-card .music img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .music-player-card .info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 150px;
+        }
+        
+        .music-player-card .title {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 600;
+            color: #a38ad4;
+            margin-bottom: 10px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .music-player-card .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .music-player-card .controls button {
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s;
+            border-radius: 50%;
+        }
+        
+        .music-player-card .controls button:active {
+            transform: scale(0.95);
+        }
+        
+        .music-player-card .controls svg {
+            width: 28px;
+            height: 28px;
+            fill: #ffb6c1;
+            transition: fill 0.2s;
+        }
+        
+        .music-player-card .controls button.playing svg {
+            fill: #a38ad4;
+        }
+        
+        .music-player-card audio {
+            display: none;
+        }
+        
+        /* Dedicated reason styling */
+        .dedicated-reason {
+            background: rgba(255, 182, 193, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #dda0dd;
+        }
+        
+        .dedicated-reason p {
+            color: #d0d0dd;
+            font-size: clamp(0.9rem, 1.5vw, 0.95rem);
+            line-height: 1.6;
+            margin: 0;
+            font-style: italic;
+        }
+        
+        /* Buttons */
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffb6c1 0%, #dda0dd 100%);
+            color: #1a1a2e;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+            margin-top: 15px;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            text-align: center;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.4);
+            text-decoration: none;
+            color: #1a1a2e;
+        }
+        
+        /* Composer Note */
+        .composer-note {
+            background: linear-gradient(135deg, #ffb6c1 0%, #dda0dd 100%);
+            color: #1a1a2e;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+        }
+        
+        .composer-note p {
+            margin-bottom: 10px;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+        }
+        
+        .composer-note p:last-child {
+            margin-bottom: 0;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+        }
+        
+        /* Promise Section */
+        .promise-section {
+            background: linear-gradient(135deg, #2d1b69 0%, #16213e 50%, #1a1a2e 100%);
+            color: #e8e8f0;
+            border-radius: 20px;
+            padding: clamp(30px, 5vw, 50px);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .promise-section::before {
+            content: '💍';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            opacity: 0.3;
+        }
+        
+        .promise-section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ffb6c1 0%, #dda0dd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .promise-text {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #d0d0dd;
+        }
+        
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: clamp(16px, 3vw, 20px);
+            color: #ffb6c1;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg);}
+            10% { opacity: 1;}
+            90% { opacity: 1;}
+            100% { opacity: 0; transform: translateY(-100px) rotate(360deg);}
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .hero {
+                padding: 40px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .section {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .song-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .music-player-card {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+                text-align: center;
+            }
+            
+            .music-player-card .info {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .music-player-card .controls {
+                justify-content: center;
+            }
+            
+            .memory-media video,
+            .memory-media img {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .photo-placeholder {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .song-card {
+                padding: 20px 15px;
+            }
+            
+            .promise-section::before {
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Mi Vida, Kimberly</h1>
+            <p>Mi amor, mi compañera, mi todo</p>
+            <div class="date-counter">
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.8rem;"><em>8</em></h2>
+                <p style="color: #4a3688;">Meses de puro amor</p>
+            </div>
+        </div>
+        
+        <!-- Photo Section -->
+        <div class="section photo-section fade-in">
+            <div class="photo-container">
+                <div class="photo-placeholder">
+                    <img src="IMG-20250225-WA0045.jpg" alt="Foto de nosotros">
+                </div>
+                <p>Desde el 01 - 01 - 2025 hemos construido algo hermoso juntos</p>
+            </div>
+        </div>
+        
+        <!-- Message Section -->
+        <div class="section fade-in">
+            <h3>Mi Carta de Amor</h3>
+            <div class="message-text">
+                "Mi amor, Mi vida, Mi niña, Mi mujer, Mi consentida, Mi cachetona, Mi cielo, Mi corazón"<br><br>
+                Estos 8 meses a tu lado han sido los más increíbles de mi vida, aunque no pueda estar fisicamente presente. 
+                Cada día contigo es una nueva aventura, cada sonrisa tuya ilumina mi mundo, escuchar tu vos me da paz
+                y cada momento juntos se convierte en un recuerdo que atesoraré para siempre.<br><br>
+                Eres la persona que hace que todo tenga sentido, 
+                la que llena mis días de alegría y mis noches de paz. 
+                Tu amor ha transformado mi vida de maneras que nunca imaginé posibles.<br><br>
+                Con todo mi amor,<br>
+                <strong>"Tu niño, Andrés"</strong>
+            </div>
+        </div>
+        
+        <!-- Memories Section -->
+        <div class="section fade-in">
+            <h3>Nuestros Momentos Especiales</h3>
+            <div class="memories-container">
+                <div class="memory-item">
+                    <div class="memory-date">Enero 2025</div>
+                    <div class="memory-text">El día en que nos hicimos novios, fue un momento muy bonito y a la vez gracioso el esperar hasta las 3:00 am de acá para pedir que fueras mi novia, pero fue uno de los días mas felices de mi vida.
+                        <div class="memory-media">
+                            <video src="VID-20250214-WA0003.mp4" controls></video>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Febrero 2025</div>
+                    <div class="memory-text">Cumplimos nuestro primer mes, te llegaron lps primeros regalitos y me hizo feliz verte feliz, el 14 me diste un video muy bonito
+                        <div class="memory-media">
+                            <video src="VID-20250623-WA0027.mp4" controls></video>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Marzo 2025</div>
+                    <div class="memory-text">Cumplimos nuestro segundo mes, te llego el segundo regalito de mes y también de el día de la mujer, Me encanta hacerte feliz.
+                        <div class="memory-media">
+                            <video src="VID-20250623-WA0028.mp4" controls></video>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Abril 2025</div>
+                    <div class="memory-text">Nuestro tercer mes llego mas rapido de lo que pensamos, las llamadas en las noches ya se nos hicieron costumbre y ya no dormiamos sin estar en llamada, además te llego un regalito y eras feliz como bebé con peluche nuevo.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0040.jpg" alt="Abril 2025">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Mayo 2025</div>
+                    <div class="memory-text">Cumplimos nuestro cuarto mes, te llego regalito a ti y a tu mami, toca ganarse a la segrita también para seguir siendo el yernazo, la emocion no se acaba y los regaños por quedarnos hasta tarde se hacian constantes.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0042.jpg" alt="Mayo 2025">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Junio 2025</div>
+                    <div class="memory-text">Cumplimos nuestro quinto mes, ya los trasnochos o desveladas como les dicen allá eran mas constantes, hablar del futuro a tu lado es una de las cosas que mas me llena el corazón, hablar de casarnos, de tener que hacer mi primera comunión y confirmación para casarme, el querer hijos juntos y pensar en ellos, algo que quiero lograr a tu lado si Dios nos lo permite.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0043.jpg" alt="Junio 2025">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Julio 2025</div>
+                    <div class="memory-text">Cumplimos nuestro sexto mes, te llego regalito de mes y fuiste muy feliz, pero tambien es el mes en que no me voy a perdonar por errores estupidos que cometi, errores que no pienso, ni quiero volver a cometer, tuvimos un final de mes muy complejo en donde crei que te perderia pero que gracias a Dios y a tu oportunidad de escucharme volvimos a estar juntos, me di cuenta que realmente te quiero para la eternidad y que no se que haria sin ti, tanto que me hiciste dar cuenta en que puedo componer canciones si hablan de nuestra historia, Te amo y siempre te amare, no me canso de decirtelo y no me cansare jamás, Te amo muchisisisisimo, de aqui al infinito y más allá, a pasito tortuga y de regreso y lo cierro con candadito de diamante.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0037.jpg" alt="Julio 2025">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Agosto 2025</div>
+                    <div class="memory-text">Cumplimos nuestro septimo mes, con algunas dificultades, algo de desconfianza e inseguridad, tambien un poco distantes pero nos dimos cuenta en que este amor que sentimos el uno por el otro supera limites que nadie entenderia, Te amo con mi alma porque la vida se acaba, pero el alma sigue en pie, te han llegado regalitos durante el mes y te he enviado comida auqmue te de pena porque quiero que comas bien y asi tengas flojera no te quedes sin comer.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0039.jpg" alt="Agosto 2025">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-date">Hoy</div>
+                    <div class="memory-text">Uno de los días mas importantes que voy a vivir en mi vida, en este regalo no solo demuestro mi amor por ti, también demuestro mi deseo y promesa de seguir contigo hasta la eternidad, te amo demasiado y quiero demostarte que podemos cumplir todas las cosas que hemos prometido, el tener familia, hijos, viajar, y muchas otras cosas mas, te amo demasiado y este anillo demuestra que contigo voy a todo, que realmente quiero mi vida entera contigo y me encantaria que me esperaras para cumplirla a tu lado, este anillo viene junto con la promesa de cambiarlo por uno de compromiso y despues por uno de bodas y asi seguir hasta la eternidad a tu lado, Te amo demasiado y no me cansare de mencionarlo cada día.
+                        <div class="memory-media">
+                            <img src="IMG-20250225-WA0041.jpg" alt="Hoy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Original Songs Section -->
+        <div class="section fade-in">
+            <h3>🎵 Canciones Que Escribí Para Ti</h3>
+            <p class="songs-intro">Estas melodías nacieron de mi corazón pensando en ti y en este momento especial</p>
+            <div class="song-container">
+                <div class="song-card">
+                    <div class="music-player-card">
+                        <div class="music">
+                            <img src="IMG-20250818-WA0014.jpg" alt="Mi promesa">
+                        </div>
+                        <div class="info">
+                            <div class="title">Mi promesa</div>
+                            <div class="controls">
+                                <button class="play-btn" aria-label="Reproducir">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path>
+                                    </svg>
+                                </button>
+                                <button class="pause-btn" aria-label="Pausar" style="display:none;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="3" y="3" width="3" height="10" rx="1"></rect>
+                                        <rect x="10" y="3" width="3" height="10" rx="1"></rect>
+                                    </svg>
+                                </button>
+                                <button class="download-btn-mini" aria-label="Descargar">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M.5 9.9a.5.5 0 0 1 .5-.5h4V2.5a.5.5 0 0 1 1 0v6.9h4a.5.5 0 0 1 .5.5v.6a.5.5 0 0 1-.5.5H1a.5.5 0 0 1-.5-.5v-.6z"/>
+                                        <path d="M7.646 12.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 11.293V1.5a.5.5 0 0 0-1 0v9.793l-2.146-2.147a.5.5 0 0 0-.708.708l3 3z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio src="Mi promesa.mp3"></audio>
+                        </div>
+                    </div>
+                    <a href="Mi promesa.mp3" download="Mi promesa- Andrés Bohórquez" class="download-btn">
+                        📥 Descargar Canción
+                    </a>
+                </div>
+                
+                <div class="song-card">
+                    <div class="music-player-card">
+                        <div class="music">
+                            <img src="foto.jpg" alt="Promesa de eternidad">
+                        </div>
+                        <div class="info">
+                            <div class="title">Promesa de eternidad</div>
+                            <div class="controls">
+                                <button class="play-btn" aria-label="Reproducir">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path>
+                                    </svg>
+                                </button>
+                                <button class="pause-btn" aria-label="Pausar" style="display:none;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="3" y="3" width="3" height="10" rx="1"></rect>
+                                        <rect x="10" y="3" width="3" height="10" rx="1"></rect>
+                                    </svg>
+                                </button>
+                                <button class="download-btn-mini" aria-label="Descargar">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M.5 9.9a.5.5 0 0 1 .5-.5h4V2.5a.5.5 0 0 1 1 0v6.9h4a.5.5 0 0 1 .5.5v.6a.5.5 0 0 1-.5.5H1a.5.5 0 0 1-.5-.5v-.6z"/>
+                                        <path d="M7.646 12.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 11.293V1.5a.5.5 0 0 0-1 0v9.793l-2.146-2.147a.5.5 0 0 0-.708.708l3 3z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio src="Promesa de eternidad.mp3"></audio>
+                        </div>
+                    </div>
+                    <a href="Promesa de eternidad.mp3" download="Promesa de eternidad - Andrés Bohórquez.mp3" class="download-btn">
+                        📥 Descargar Canción
+                    </a>
+                </div>
+            </div>
+            <div class="composer-note">
+                <p><em>"Cada nota, cada palabra, cada silencio... todo está hecho con amor para ti"</em></p>
+                <p><strong>- Tu niño, Andrés</strong></p>
+            </div>
+        </div>
+        
+        <!-- New Dedicated Songs Section -->
+        <div class="section fade-in">
+            <h3>🎶 Canciones Que Te Dedico</h3>
+            <p class="songs-intro">Canciones que me recuerdan a ti y que dedico con todo mi amor</p>
+            <div class="song-container">
+                <div class="song-card">
+                    <div class="music-player-card">
+                        <div class="music">
+                            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #ffb6c1 0%, #dda0dd 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px;">💍</div>
+                        </div>
+                        <div class="info">
+                            <div class="title">La Promesa</div>
+                            <div class="artist" style="color: #888; font-size: 0.9rem; margin-bottom: 8px;">Melendi</div>
+                            <div class="controls">
+                                <button class="play-btn" aria-label="Reproducir">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path>
+                                    </svg>
+                                </button>
+                                <button class="pause-btn" aria-label="Pausar" style="display:none;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="3" y="3" width="3" height="10" rx="1"></rect>
+                                        <rect x="10" y="3" width="3" height="10" rx="1"></rect>
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio src="Melendi - La promesa (Audio oficial).mp3"></audio>
+                        </div>
+                    </div>
+                    <div class="dedicated-reason">
+                        <p>Esta canción representa mi promesa de amor eterno para ti. Así como Melendi dice, te prometo que siempre estaré a tu lado, pase lo que pase, y que mi amor nunca dejará de crecer.</p>
+                    </div>
+                </div>
+                
+                <div class="song-card">
+                    <div class="music-player-card">
+                        <div class="music">
+                            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #ffb6c1 0%, #dda0dd 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px;">🌹</div>
+                        </div>
+                        <div class="info">
+                            <div class="title">Siempre Te Voy a Querer</div>
+                            <div class="artist" style="color: #888; font-size: 0.9rem; margin-bottom: 8px;">Calibre 50</div>
+                            <div class="controls">
+                                <button class="play-btn" aria-label="Reproducir">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path>
+                                    </svg>
+                                </button>
+                                <button class="pause-btn" aria-label="Pausar" style="display:none;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="3" y="3" width="3" height="10" rx="1"></rect>
+                                        <rect x="10" y="3" width="3" height="10" rx="1"></rect>
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio src="Calibre 50 - Siempre Te Voy A Querer (Lyric Video).mp3"></audio>
+                        </div>
+                    </div>
+                    <div class="dedicated-reason">
+                        <p>Esta canción expresa lo que siento por ti: mi amor es para siempre y cada día te voy a querer más. Eres mi razón y mi destino.</p>
+                    </div>
+                </div>
+                
+                <div class="song-card">
+                    <div class="music-player-card">
+                        <div class="music">
+                            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #ffb6c1 0%, #dda0dd 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px;">🙏</div>
+                        </div>
+                        <div class="info">
+                            <div class="title">Simplemente Gracias</div>
+                            <div class="artist" style="color: #888; font-size: 0.9rem; margin-bottom: 8px;">Calibre 50</div>
+                            <div class="controls">
+                                <button class="play-btn" aria-label="Reproducir">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path>
+                                    </svg>
+                                </button>
+                                <button class="pause-btn" aria-label="Pausar" style="display:none;">
+                                    <svg viewBox="0 0 16 16" fill="currentColor">
+                                        <rect x="3" y="3" width="3" height="10" rx="1"></rect>
+                                        <rect x="10" y="3" width="3" height="10" rx="1"></rect>
+                                    </svg>
+                                </button>
+                            </div>
+                            <audio src="Calibre 50 - Simplemente Gracias (Lyric Video).mp3"></audio>
+                        </div>
+                    </div>
+                    <div class="dedicated-reason">
+                        <p>Esta canción expresa mi gratitud por tenerte en mi vida. Gracias por tu amor, tu paciencia y por hacerme tan feliz cada día.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="composer-note">
+                <p><em>"Cada una de estas canciones lleva un pedacito de mi corazón hacia el tuyo"</em></p>
+                <p><strong>- Con amor infinito, Andrés</strong></p>
+            </div>
+        </div>
+        
+        <!-- Promise Section -->
+        <div class="promise-section fade-in">
+            <h2>Mi Promesa Para Ti</h2>
+            <div class="promise-text">
+                Con este anillo, te prometo que mi amor por ti crecerá cada día. 
+                Te prometo estar a tu lado en cada aventura, apoyarte en cada sueño, 
+                y amarte con todo mi corazón por siempre.<br><br>
+                Este anillo es símbolo de mi compromiso contigo, 
+                de todas las promesas que te hago hoy y de todas las que te haré mañana.<br><br>
+                <strong>¿Aceptas este anillo como símbolo de nuestro amor?</strong>
+                <br><br>
+                <div style="display: flex; justify-content: center; margin-top: 30px;">
+                    <button id="whatsappBtn" class="download-btn" style="background: linear-gradient(45deg, #ffb6c1 0%, #dda0dd 100%); color: #1a1a2e; font-size: 1.1rem; border: none; cursor: pointer;">
+                        💬 Enviar mi respuesta por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Animación de corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 2000);
+
+        // Efecto de desplazamiento suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación al hacer scroll con Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos los elementos con clase fade-in
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Reproductor de música personalizado
+        document.querySelectorAll('.music-player-card').forEach(card => {
+            const playBtn = card.querySelector('.play-btn');
+            const pauseBtn = card.querySelector('.pause-btn');
+            const audio = card.querySelector('audio');
+            
+            if (playBtn && pauseBtn && audio) {
+                playBtn.addEventListener('click', () => {
+                    // Pausar otros audios
+                    document.querySelectorAll('audio').forEach(otherAudio => {
+                        if (otherAudio !== audio) {
+                            otherAudio.pause();
+                            const otherCard = otherAudio.closest('.music-player-card');
+                            if (otherCard) {
+                                const otherPlayBtn = otherCard.querySelector('.play-btn');
+                                const otherPauseBtn = otherCard.querySelector('.pause-btn');
+                                if (otherPlayBtn && otherPauseBtn) {
+                                    otherPlayBtn.style.display = 'inline-block';
+                                    otherPauseBtn.style.display = 'none';
+                                    otherPlayBtn.classList.remove('playing');
+                                }
+                            }
+                        }
+                    });
+                    
+                    audio.play();
+                    playBtn.style.display = 'none';
+                    pauseBtn.style.display = 'inline-block';
+                    playBtn.classList.add('playing');
+                });
+                
+                pauseBtn.addEventListener('click', () => {
+                    audio.pause();
+                    playBtn.style.display = 'inline-block';
+                    pauseBtn.style.display = 'none';
+                    playBtn.classList.remove('playing');
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.style.display = 'inline-block';
+                    pauseBtn.style.display = 'none';
+                    playBtn.classList.remove('playing');
+                });
+            }
+        });
+
+        // Mini botón de descarga
+        document.querySelectorAll('.download-btn-mini').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const audio = btn.closest('.info').querySelector('audio');
+                if (audio && audio.src) {
+                    const link = document.createElement('a');
+                    link.href = audio.src;
+                    link.download = audio.src.split('/').pop();
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+            });
+        });
+
+        // WhatsApp button functionality
+        document.getElementById('whatsappBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const phoneNumber = '573135607954';
+            const message = encodeURIComponent('¡Sí, acepto este anillo como símbolo de nuestro amor! 💍❤️');
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        });
+
+        // Lazy loading para imágenes y videos SOLO si usan data-src
+        document.querySelectorAll('img[data-src], video[data-src]').forEach(media => {
+            const mediaObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (media.dataset.src) {
+                            media.src = media.dataset.src;
+                            media.removeAttribute('data-src');
+                        }
+                        mediaObserver.unobserve(media);
+                    }
+                });
+            });
+            mediaObserver.observe(media);
+        });
+
+        // Mejorar rendimiento en dispositivos móviles
+        let ticking = false;
+        function updateOnScroll() {
+            // Optimizar animaciones en scroll para móviles
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        
+        // Throttle scroll events
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(updateOnScroll, 16); // ~60fps
+        }, { passive: true });
+
+        // Precargar contenido crítico
+        window.addEventListener('load', () => {
+            // Precargar las primeras imágenes
+            const criticalImages = document.querySelectorAll('img');
+            criticalImages.forEach((img, index) => {
+                if (index < 3) { // Solo las primeras 3 imágenes
+                    const link = document.createElement('link');
+                    link.rel = 'preload';
+                    link.as = 'image';
+                    link.href = img.src;
+                    document.head.appendChild(link);
+                }
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const faders = document.querySelectorAll(".fade-in");
+            faders.forEach(el => el.classList.add("visible"));
+        });
+    </script>
+
+</body>
+</html>
